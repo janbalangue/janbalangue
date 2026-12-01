@@ -1,4 +1,4 @@
-## Hi, I'm Jay
+## Hi, I'm Jay.
 
 I'm a backend engineer (Java/Spring, TypeScript). Most of what's here is about one question: **what should a service do when more work arrives than it can run?**
 
