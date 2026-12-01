@@ -1,0 +1,45 @@
+## Hi, I'm Jay
+
+I'm a backend engineer (Java/Spring, TypeScript). Most of what's here is about one question: **what should a service do when more work arrives than it can run?**
+
+My answer is admission control. Decide before a request starts whether there is room for it, and reject the excess right away instead of letting it queue. Lately that means LLM traffic, where one call uses 500 tokens and the next uses 100,000.
+
+```mermaid
+flowchart LR
+    I["Interactive traffic"] --> T
+    B["Batch jobs"] --> T
+    T{{"Tyr decides before the provider is called"}}
+    T -->|"room: admit"| P["LLM provider or inference server"]
+    T -.->|"no room: reject"| X["429 with a retry hint"]
+    L["Latchflo control plane"] -.->|"capacity grants"| T
+```
+
+Across eight matched seeds of a live OpenAI overload, interactive requests behind Tyr completed 98.6% of the time, against 68.1% behind a static concurrency cap of the same size, and Tyr led in every seed. It did that by shedding more batch work, and it is not a latency win. [Result file](https://github.com/janbalangue/moflux-bench/blob/main/results/openai-live-overload-8-seed.json) · [All evidence](https://www.mofluxhq.com/evidence)
+
+### MoFlux: admission control for shared LLM capacity
+
+| Project | What it does |
+|---|---|
+| **[Tyr](https://github.com/janbalangue/tyr-admission-controller)** | Admission-first proxy for the Anthropic and OpenAI APIs. It reserves a request's tokens before the provider is called, so a batch flood can't take the capacity interactive traffic depends on. TypeScript, Apache-2.0. [Docs](https://janbalangue.github.io/tyr-admission-controller/) |
+| **[async-bulkhead-llm](https://github.com/janbalangue/async-bulkhead-llm)** | The library Tyr is built on: in-process concurrency and token budgets for LLM calls in a Node.js service. [npm](https://www.npmjs.com/package/async-bulkhead-llm) |
+| **[async-bulkhead](https://github.com/janbalangue/async-bulkhead)** | The same fail-fast idea for Java: bounded in-flight work, no queue, and rejection you can see. [Maven Central](https://central.sonatype.com/artifact/io.github.janbalangue/async-bulkhead) |
+| **[moflux-bench](https://github.com/janbalangue/moflux-bench)** | The benchmark harness behind the published numbers. Every policy replays the same trace, you can reproduce every baseline yourself, and the runs that failed are published too. |
+| **[Latchflo](https://www.mofluxhq.com)** | Control plane that shares one capacity envelope across a fleet of Tyr replicas without sitting on the request path. Proprietary. |
+
+[MoFlux](https://www.mofluxhq.com) is Tyr plus Latchflo. To see Tyr work in five minutes with no API key, run its [eval](https://github.com/janbalangue/tyr-admission-controller#evaluate-tyr-in-five-minutes). There are also bulkheads for [plain Node.js](https://github.com/janbalangue/async-bulkhead-ts), [Express](https://github.com/janbalangue/async-bulkhead-express) and [outbound fetch calls](https://github.com/janbalangue/async-bulkhead-fetch).
+
+### Read and play
+
+- [LoadLens](https://loadlens.dev) is an in-browser simulator that shows why a queue hides overload instead of solving it.
+- [Rate Limiting and Admission Control Solve Different Failure Modes](https://dev.to/janbalangue/rate-limiting-and-admission-control-solve-different-failure-modes-k48)
+- [When Batch Traffic Competes with Interactive LLM Requests](https://dev.to/janbalangue/when-batch-traffic-competes-with-interactive-llm-requests-5684)
+- [Restoring a Grant Is Not Restoring Capacity](https://dev.to/janbalangue/restoring-a-grant-is-not-restoring-capacity-17ip)
+- More on [DEV](https://dev.to/janbalangue) and at [Systems Under Load](https://systemsunderload.com)
+
+### Away from the request path
+
+I arrange and record piano music ([YouTube](https://www.youtube.com/@jaybalangue), [SoundCloud](https://soundcloud.com/jaybalangue)) and build [JamSpot](https://jamspotmusic.app), an app for finding local concerts. 🎹
+
+### Get in touch
+
+If batch LLM work is starving your interactive traffic, I'd like to hear about it: MoFlux is open to [design-partner pilots](https://www.mofluxhq.com/#pilot). For anything else, find me at [jb-site.dev](https://jb-site.dev) or on [LinkedIn](https://linkedin.com/in/jan-balangue).
