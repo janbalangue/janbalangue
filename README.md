@@ -38,7 +38,7 @@ Across eight matched seeds of a live OpenAI overload, interactive requests behin
 
 ### Away from the request path
 
-I arrange and record piano music ([YouTube](https://www.youtube.com/@jaybalangue), [SoundCloud](https://soundcloud.com/jaybalangue)) and build [JamSpot](https://jamspotmusic.app), an app for finding local concerts. 🎹
+I arrange and record piano music ([YouTube](https://www.youtube.com/@jaybalangue), [SoundCloud](https://soundcloud.com/jaybalangue)) and built [JamSpot](https://jamspotmusic.app), an app for finding local concerts. 🎹
 
 ### Get in touch
 
