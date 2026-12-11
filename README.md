@@ -28,6 +28,15 @@ Across eight matched seeds of a live OpenAI overload, interactive requests behin
 
 [MoFlux](https://www.mofluxhq.com) is Tyr plus Latchflo. To see Tyr work in five minutes with no API key, run its [eval](https://github.com/janbalangue/tyr-admission-controller#evaluate-tyr-in-five-minutes). There are also bulkheads for [plain Node.js](https://github.com/janbalangue/async-bulkhead-ts), [Express](https://github.com/janbalangue/async-bulkhead-express) and [outbound fetch calls](https://github.com/janbalangue/async-bulkhead-fetch).
 
+### Open source contributions
+
+| Project | Contribution | Status |
+|---|---|---|
+| **[Kong Gateway](https://github.com/Kong/kong)** | [PR #15099](https://github.com/Kong/kong/pull/15099) fixes how the `ai-proxy` Anthropic driver translates to and from the OpenAI format: finish reasons, streamed tool calls, multiple system prompts, and assistant text sent alongside tool calls ([#15053](https://github.com/Kong/kong/issues/15053)). | Open PR |
+| **[Apache Maven Source Plugin](https://github.com/apache/maven-source-plugin)** | [PR #380](https://github.com/apache/maven-source-plugin/pull/380) keeps directories without files out of the sources jar, so the jar can be rebuilt byte for byte from a clean checkout ([#239](https://github.com/apache/maven-source-plugin/issues/239)). | Open PR. A maintainer fixed the root cause upstream in plexus-io and asked for the PR to be reduced to regression tests. |
+| **[Playwright](https://github.com/microsoft/playwright)** | [PR #44567](https://github.com/microsoft/playwright/pull/44567) adds `testRun.startOrder(tests)`, which lets a reporter set the order tests start in from `preprocess` ([#44477](https://github.com/microsoft/playwright/issues/44477)). | Open PR, not yet reviewed |
+| **[Resilience4j](https://github.com/resilience4j/resilience4j)** | [Issue #2608](https://github.com/resilience4j/resilience4j/issues/2608) reports, with a reproduction, that `Cache.computeIfAbsent()` invokes the supplier twice on a cache miss when the supplier throws or returns `null`. | Open issue. Another contributor has an open fix in [PR #2609](https://github.com/resilience4j/resilience4j/pull/2609). |
+
 ### Read and play
 
 - [LoadLens](https://loadlens.dev) is an in-browser simulator that shows why a queue hides overload instead of solving it.
