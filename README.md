@@ -1,6 +1,6 @@
 ## Hi, I'm Jay.
 
-I'm a backend engineer (Java/Spring, TypeScript). Most of what's here is about one question: **what should a service do when more work arrives than it can run?**
+I'm a backend engineer (Java/Spring, TypeScript) who builds infrastructure, open-source libraries, and applications. Much of my systems work centers on one question: **what should a service do when more work arrives than it can run?**
 
 My answer is admission control. Decide before a request starts whether there is room for it, and reject the excess right away instead of letting it queue. Lately that means LLM traffic, where one call uses 500 tokens and the next uses 100,000.
 
@@ -37,6 +37,15 @@ Across eight matched seeds of a live OpenAI overload, interactive requests behin
 | **[Playwright](https://github.com/microsoft/playwright)** | [PR #44567](https://github.com/microsoft/playwright/pull/44567) introduces `testRun.startOrder(tests)`, a reporter API for customizing test execution order during preprocessing ([#44477](https://github.com/microsoft/playwright/issues/44477)). | Open PR under maintainer review. Investigated retry behavior across multiple execution strategies and refined the proposed API contract in response to reviewer feedback, avoiding unnecessary changes to the test scheduler. |
 | **[Resilience4j](https://github.com/resilience4j/resilience4j)** | [Issue #2608](https://github.com/resilience4j/resilience4j/issues/2608) reports, with a reproduction, that `Cache.computeIfAbsent()` invokes the supplier twice on a cache miss when the supplier throws or returns `null`. | Open issue. Another contributor has an open fix in [PR #2609](https://github.com/resilience4j/resilience4j/pull/2609). |
 
+### Applications
+
+I also build and ship consumer applications, taking ideas from design and implementation through deployment and distribution.
+
+| Project | What it does |
+|---|---|
+| **[WriteReps](https://writereps.app)** | A writing practice application designed to help people become better writers through consistent, deliberate practice. Available on the web and iOS. Built with TypeScript, React Native, Expo, and Supabase. [App Store](https://apps.apple.com/us/app/writereps/id6845689342) |
+| **[JamSpot](https://jamspotmusic.app)** | A music discovery application for finding local concerts and exploring artists, with natural-language event search and music platform integrations. Built with Next.js, TypeScript, and Supabase. |
+
 ### Read and play
 
 - [LoadLens](https://loadlens.dev) is an in-browser simulator that shows why a queue hides overload instead of solving it.
@@ -47,7 +56,7 @@ Across eight matched seeds of a live OpenAI overload, interactive requests behin
 
 ### Away from the request path
 
-I arrange and record piano music ([YouTube](https://www.youtube.com/@jaybalangue), [SoundCloud](https://soundcloud.com/jaybalangue)) and built [JamSpot](https://jamspotmusic.app), an app for finding local concerts. 🎹
+I'm also a pianist, arranger, and composer. I record original compositions and piano interpretations spanning cinematic, contemporary classical, alternative, and electronic music. Find my recordings on [YouTube](https://www.youtube.com/@jaybalangue) and [SoundCloud](https://soundcloud.com/jaybalangue). 🎹
 
 ### Get in touch
 
